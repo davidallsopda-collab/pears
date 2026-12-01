@@ -43,6 +43,39 @@ def half_life(ratio, mid):
     return round(-math.log(2) / math.log(phi), 1)
 
 
+# A pair below this |correlation| barely moves together. At or above SAME_CORR it is
+# almost one stock (the two Google share classes). Same cutoffs as docs/index.html.
+WEAK_CORR = 0.10
+SAME_CORR = 0.98
+
+
+def weak_note(corr, listed=None):
+    """A short warning for a poor pair-trade, or None.
+
+    A note on the pair list wins. Otherwise the correlation decides.
+    This does not change the stretch score or the half-life.
+    """
+    if listed:
+        text = str(listed).strip()
+        if text:
+            if not text.lower().startswith("weak pair"):
+                text = "weak pair — " + text
+            return text
+    if corr is None:
+        return None
+    try:
+        corr = float(corr)
+    except (TypeError, ValueError):
+        return None
+    if math.isnan(corr):
+        return None
+    if abs(corr) < WEAK_CORR:
+        return "weak pair — barely move together"
+    if corr >= SAME_CORR:
+        return "weak pair — almost the same stock"
+    return None
+
+
 def _yf_download(symbols, start):
     import yfinance as yf
     # A one-stock retry stays single-threaded so a locked price cache can clear.
@@ -161,6 +194,9 @@ def build(close, p):
     out["group"] = p.get("group", "")
     out["kind"] = p.get("kind", "twins")
     out["half_life"] = half_life(ratio, mid)
+    note = weak_note(out["stats"].get("corr"), p.get("weak"))
+    if note:
+        out["weak"] = note
     return out
 
 
@@ -182,7 +218,7 @@ def summary_row(d, band=None):
         now = {"A": d["a"], "B": d["b"]}.get(now, now)
     # 60-day mini line of the ratio for the home screen
     spark = [v for v in h["ratio"][-60:]]
-    return {
+    row = {
         "id": d["id"], "a": d["a"], "b": d["b"], "names": d["names"], "group": d["group"], "kind": d.get("kind", "twins"),
         "days": d["days"], "from": h["dates"][0], "last_date": d["last_date"],
         "z": d["z"], "signal": d["signal"],
@@ -193,6 +229,9 @@ def summary_row(d, band=None):
         "test_trades": r.get("test_trades"), "test_wins": r.get("test_wins"),
         "today": d["today"], "spark": spark,
     }
+    if d.get("weak"):
+        row["weak"] = d["weak"]
+    return row
 
 
 def previous_rows(path=None):

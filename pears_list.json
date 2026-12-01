@@ -133,7 +133,8 @@
   "na": "Google A",
   "nb": "Google C",
   "group": "Same company",
-  "kind": "twins"
+  "kind": "twins",
+  "weak": "almost the same stock"
  },
  {
   "a": "XOM",
@@ -141,7 +142,8 @@
   "na": "Exxon",
   "nb": "First Solar",
   "group": "Oil v solar",
-  "kind": "opposites"
+  "kind": "opposites",
+  "weak": "barely move together"
  },
  {
   "a": "XLE",
@@ -149,7 +151,8 @@
   "na": "Oil & gas",
   "nb": "Clean energy",
   "group": "Oil v green (funds)",
-  "kind": "opposites"
+  "kind": "opposites",
+  "weak": "barely move together"
  },
  {
   "a": "DAL",
@@ -157,7 +160,8 @@
   "na": "Delta",
   "nb": "Exxon",
   "group": "Airline v its fuel",
-  "kind": "opposites"
+  "kind": "opposites",
+  "weak": "barely move together"
  },
  {
   "a": "TSLA",

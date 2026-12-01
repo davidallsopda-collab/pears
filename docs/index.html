@@ -36,6 +36,7 @@
   .pname .a { color:var(--a); } .pname .b { color:var(--b); }
   .pgroup { font-size:12px; color:var(--dim); font-weight:600; }
   .note { font-size:12px; font-weight:800; color:var(--amber); margin-top:3px; }
+  .weak { font-size:12px; font-weight:800; color:var(--amber); margin-top:3px; }
   .hold { margin-left:auto; font-size:12px; font-weight:900; letter-spacing:.04em; color:#fff; border-radius:8px; padding:6px 9px; white-space:nowrap; }
   .pmid { display:flex; align-items:center; gap:10px; margin:8px 0 6px; }
   .spark { flex:1; }
@@ -175,6 +176,15 @@ function spark(vals, holdCol) {
   svg.appendChild(svgEl("path", { d: d, fill: "none", stroke: holdCol, "stroke-width": 2.4, "vector-effect": "non-scaling-stroke" }));
   return svg;
 }
+/* Same cutoffs as WEAK_CORR / SAME_CORR in pears.py. */
+function weakNote(p) {
+  if (p && p.weak) return p.weak;
+  var c = p && p.corr;
+  if (c == null || c !== c) return "";
+  if (Math.abs(c) < 0.1) return "weak pair — barely move together";
+  if (c >= 0.98) return "weak pair — almost the same stock";
+  return "";
+}
 var KIND = "all";
 function renderHome(S) {
   var head = document.getElementById("head"); head.innerHTML = "";
@@ -203,7 +213,8 @@ function renderHome(S) {
         h("div", {}, [
           h("div", { class: "pname" }, [h("span", { class: "a", text: p.names[p.a] }), " / ", h("span", { class: "b", text: p.names[p.b] })]),
           h("div", { class: "pgroup", text: (p.kind === "opposites" ? "⚔️ " : "👯 ") + p.group + " · " + p.a + "/" + p.b }),
-          staleNote(p)
+          staleNote(p),
+          weakNote(p) ? h("div", { class: "weak", text: weakNote(p) }) : null
         ]),
         h("span", { class: "hold", style: "background:" + hc, text: p.now_holding ? "HOLD " + p.now_holding : "WAIT" })
       ]),
@@ -235,6 +246,7 @@ function renderHome(S) {
     h("p", { text: "Few trades = weak evidence. A pair that won 2 out of 3 trades could easily be luck. Check the trade count on the pair's own screen." }),
     h("p", { text: "Stale means the latest price download failed for that pair. The previous figures stay on the list, with the time the failure was noticed, so the pair doesn't vanish." }),
     h("p", { text: "Tesla/SpaceX has about 5 months of history. The others have 2 years, so their tests mean a lot more." }),
+    h("p", { text: "A 'weak pair' note means they barely move together, like oil against solar or an airline against its fuel, or they are almost the same stock, like Google A and Google C. They stay on the list as a warning. The stretch score is not changed." }),
     h("p", { text: "Google A / Google C is the same company with two share types. It's the closest thing to real arbitrage, but the gap is far too small to make money on after costs. It's there as a reference." })
   ]));
 }
@@ -340,6 +352,10 @@ function renderDetail(d) {
   app.appendChild(h("div", { class: "hero", style: "background:linear-gradient(135deg," + nowC + ", " + nowC + "cc)" }, [
     h("div", {}, [h("div", { class: "lbl", text: "RIGHT NOW (±" + BAND + ")" }), h("div", { class: "what", text: sw.now ? "HOLD " + sw.now : "WAIT" })]),
     h("div", { class: "score" }, [h("b", { text: d.z == null ? "-" : sgn(d.z) }), h("span", { text: "stretch" })])
+  ]));
+  var weak = weakNote({ weak: d.weak, corr: d.stats && d.stats.corr });
+  if (weak) app.appendChild(h("div", { class: "card", style: "border-color:#fbbf24" }, [
+    h("div", { class: "weak", style: "margin:0", text: weak })
   ]));
   app.appendChild(h("div", { class: "card", style: "padding:10px 12px" }, [
     h("div", { class: "meter" }, [h("b", { style: "left:" + ((z + 3) / 6 * 100) + "%" })]),

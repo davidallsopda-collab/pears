@@ -9,12 +9,17 @@ for every stock in one go, and runs the same maths as the Musk Pair page
 
 GitHub runs it every 15 minutes while the US market is open.
 You can also run it on your PC:  python pears.py
+
+If Yahoo fails to return a stock, that stock is tried once more.
+A pair that still fails keeps its previous numbers, marked stale,
+instead of disappearing from the home screen.
 """
 
 import json
 import math
 import os
 import sys
+import time
 from datetime import datetime, timezone, timedelta
 
 import pairs   # the maths lives there
@@ -23,6 +28,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 LIST_FILE = os.path.join(HERE, "pears_list.json")
 OUT_DIR = os.path.join(HERE, "docs")
 YEARS = 2
+RETRY_PAUSE_SEC = 3  # long enough for Yahoo's price cache to unlock
 
 
 def half_life(ratio, mid):
@@ -37,23 +43,101 @@ def half_life(ratio, mid):
     return round(-math.log(2) / math.log(phi), 1)
 
 
+def _yf_download(symbols, start):
+    import yfinance as yf
+    # A one-stock retry stays single-threaded so a locked price cache can clear.
+    kwargs = dict(start=start, interval="1d", auto_adjust=True, progress=False)
+    if len(symbols) == 1:
+        kwargs["threads"] = False
+    return yf.download(list(symbols), **kwargs)
+
+
+def _close_frame(raw, symbols):
+    """Yahoo's table of daily closes, one column per symbol."""
+    import pandas as pd
+    if raw is None:
+        return None
+    try:
+        close = raw["Close"]
+    except Exception:
+        return None
+    if isinstance(close, pd.Series):
+        # one stock comes back as a single column named "Close", not the ticker
+        close = close.to_frame(name=symbols[0])
+    if not hasattr(close, "columns"):
+        return None
+    close = close.copy()
+    idx = pd.to_datetime(close.index)
+    if getattr(idx, "tz", None) is not None:
+        idx = idx.tz_localize(None)
+    close.index = idx.normalize()
+    return close
+
+
+def _missing_symbols(close, symbols):
+    """Stocks with no prices. Yahoo prints the error and leaves the column empty."""
+    if close is None:
+        return list(symbols)
+    missing = []
+    cols = set(close.columns)
+    for s in symbols:
+        if s not in cols or close[s].dropna().empty:
+            missing.append(s)
+    return missing
+
+
+def download_closes(symbols, start, download=None, sleep=time.sleep, pause=RETRY_PAUSE_SEC):
+    """Daily closes for every symbol. Anything that comes back empty is tried once more."""
+    import pandas as pd
+    symbols = sorted(set(symbols))
+    download = download or _yf_download
+
+    def pull(syms):
+        try:
+            return _close_frame(download(list(syms), start), list(syms))
+        except Exception as e:
+            print(f"Yahoo download failed for {', '.join(syms)}: {e}")
+            return None
+
+    close = pull(symbols)
+    if close is None:
+        print(f"Yahoo download failed; retrying once in {pause:g}s")
+        sleep(pause)
+        close = pull(symbols)
+    if close is None:
+        return pd.DataFrame(columns=symbols)
+
+    missing = _missing_symbols(close, symbols)
+    if missing:
+        print(f"{', '.join(missing)} came back empty; retrying once in {pause:g}s")
+        sleep(pause)
+        extra = pull(missing)
+        if extra is not None:
+            for s in missing:
+                if s in extra.columns and not extra[s].dropna().empty:
+                    close[s] = extra[s]
+            close = close.sort_index()
+    return close
+
+
 def load_all(symbols):
     import pandas as pd
     import yfinance as yf
     from zoneinfo import ZoneInfo
 
     start = (datetime.now() - timedelta(days=int(365 * YEARS) + 40)).strftime("%Y-%m-%d")
-    raw = yf.download(sorted(set(symbols)), start=start, interval="1d", auto_adjust=True, progress=False)
-    close = raw["Close"]
-    close.index = pd.to_datetime(close.index).tz_localize(None).normalize()
+    close = download_closes(symbols, start)
 
-    if pairs.market_window_now():
+    if pairs.market_window_now() and len(close):
         today = pd.Timestamp(datetime.now(ZoneInfo("America/New_York")).date())
-        for sym in set(symbols):
-            try:
-                close.loc[today, sym] = float(yf.Ticker(sym).fast_info["last_price"])
-            except Exception:
-                pass
+        for sym in sorted(set(symbols)):
+            for attempt in (1, 2):
+                try:
+                    close.loc[today, sym] = float(yf.Ticker(sym).fast_info["last_price"])
+                    break
+                except Exception:
+                    if attempt == 1:
+                        time.sleep(RETRY_PAUSE_SEC)
         close = close.sort_index()
     return close
 
@@ -111,6 +195,86 @@ def summary_row(d, band=None):
     }
 
 
+def previous_rows(path=None):
+    """Home-screen rows already published, keyed by pair id."""
+    path = path or os.path.join(OUT_DIR, "summary.json")
+    try:
+        with open(path, encoding="utf-8") as f:
+            data = json.load(f)
+    except Exception:
+        return {}
+    rows = data.get("pairs", []) if isinstance(data, dict) else []
+    return {row["id"]: row for row in rows if isinstance(row, dict) and row.get("id")}
+
+
+def keep_previous(pair_id, prev, when, out_dir=None, band=None):
+    """The pair's last good row, marked stale, or None if there is nothing to keep.
+
+    Uses the home-screen entry when it exists, otherwise rebuilds one from the
+    pair's saved detail file (so a pair dropped by an earlier failed run can come back).
+    """
+    out_dir = OUT_DIR if out_dir is None else out_dir
+    row = prev.get(pair_id)
+    path = os.path.join(out_dir, "data", pair_id + ".json")
+    detail = None
+    try:
+        with open(path, encoding="utf-8") as f:
+            detail = json.load(f)
+    except Exception:
+        detail = None
+    if row is None and isinstance(detail, dict):
+        try:
+            row = summary_row(detail, band)
+        except Exception as e:
+            print(f"{pair_id}: old file could not be reused ({e})")
+            row = None
+    if row is None:
+        print(f"{pair_id}: no earlier data to keep")
+        return None
+    saved = [t for t in (
+        row.get("stale_since"),
+        detail.get("stale_since") if isinstance(detail, dict) else None,
+    ) if t]
+    since = min(saved) if saved else when
+    row = dict(row)
+    row["stale"] = True
+    row["stale_since"] = since
+    if isinstance(detail, dict):
+        detail["stale"] = True
+        detail["stale_since"] = since
+        try:
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            with open(path, "w", encoding="utf-8") as f:
+                json.dump(detail, f, separators=(",", ":"))
+        except Exception as e:
+            print(f"{pair_id}: could not mark the old file stale ({e})")
+    print(f"{pair_id}: keeping previous data (stale since {since})")
+    return row
+
+
+def collect_rows(plist, close, prev, when, out_dir=None, bands=None):
+    """One home-screen row per pair. A pair that fails keeps its previous row."""
+    out_dir = OUT_DIR if out_dir is None else out_dir
+    bands = bands or {}
+    os.makedirs(os.path.join(out_dir, "data"), exist_ok=True)
+    rows = []
+    for p in plist:
+        pair_id = f"{p['a']}-{p['b']}"
+        try:
+            d = build(close, p)
+        except Exception as e:
+            print(f"{p['a']}/{p['b']} failed: {e}")
+            kept = keep_previous(pair_id, prev, when, out_dir, bands.get(pair_id))
+            if kept:
+                rows.append(kept)
+            continue
+        with open(os.path.join(out_dir, "data", d["id"] + ".json"), "w", encoding="utf-8") as f:
+            json.dump(d, f, separators=(",", ":"))
+        rows.append(summary_row(d, bands.get(d["id"])))
+        print(f"{d['id']}: {d['days']} days, in step {d['stats']['corr']}, test {rows[-1]['test_return']} ({rows[-1]['verdict']})")
+    return rows
+
+
 def main():
     # Always update: GitHub's timer is unreliable, so any run that does fire should
     # refresh the numbers (outside market hours that means the latest closing prices).
@@ -118,19 +282,9 @@ def main():
         plist = json.load(f)
     close = load_all([s for p in plist for s in (p["a"], p["b"])])
 
-    os.makedirs(os.path.join(OUT_DIR, "data"), exist_ok=True)
     tb = trusted_bands()
-    rows = []
-    for p in plist:
-        try:
-            d = build(close, p)
-        except Exception as e:
-            print(f"{p['a']}/{p['b']} failed: {e}")
-            continue
-        with open(os.path.join(OUT_DIR, "data", d["id"] + ".json"), "w", encoding="utf-8") as f:
-            json.dump(d, f, separators=(",", ":"))
-        rows.append(summary_row(d, tb.get(d["id"])))
-        print(f"{d['id']}: {d['days']} days, in step {d['stats']['corr']}, test {rows[-1]['test_return']} ({rows[-1]['verdict']})")
+    when = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    rows = collect_rows(plist, close, previous_rows(), when, OUT_DIR, tb)
 
     if not rows:
         print("No pairs worked - keeping the old files.")

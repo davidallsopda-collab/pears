@@ -35,6 +35,7 @@
   .pname { font-size:17px; font-weight:800; line-height:1.2; }
   .pname .a { color:var(--a); } .pname .b { color:var(--b); }
   .pgroup { font-size:12px; color:var(--dim); font-weight:600; }
+  .note { font-size:12px; font-weight:800; color:var(--amber); margin-top:3px; }
   .hold { margin-left:auto; font-size:12px; font-weight:900; letter-spacing:.04em; color:#fff; border-radius:8px; padding:6px 9px; white-space:nowrap; }
   .pmid { display:flex; align-items:center; gap:10px; margin:8px 0 6px; }
   .spark { flex:1; }
@@ -151,6 +152,11 @@ function setUpdated(el, iso) {
 }
 
 /* ---------- home ---------- */
+function staleNote(p) {
+  if (!p || !p.stale) return null;
+  var when = p.stale_since ? " (" + ago(p.stale_since) + ")" : "";
+  return h("div", { class: "note", text: "Stale" + when + " — last good prices kept" });
+}
 function rankScore(p) {
   var tr = TRUST[p.id];
   var b = tr ? { green: 3, amber: 2, new: 1, red: 0 }[tr.badge] : 1;
@@ -196,7 +202,8 @@ function renderHome(S) {
       h("div", { class: "ptop" }, [
         h("div", {}, [
           h("div", { class: "pname" }, [h("span", { class: "a", text: p.names[p.a] }), " / ", h("span", { class: "b", text: p.names[p.b] })]),
-          h("div", { class: "pgroup", text: (p.kind === "opposites" ? "⚔️ " : "👯 ") + p.group + " · " + p.a + "/" + p.b })
+          h("div", { class: "pgroup", text: (p.kind === "opposites" ? "⚔️ " : "👯 ") + p.group + " · " + p.a + "/" + p.b }),
+          staleNote(p)
         ]),
         h("span", { class: "hold", style: "background:" + hc, text: p.now_holding ? "HOLD " + p.now_holding : "WAIT" })
       ]),
@@ -226,6 +233,7 @@ function renderHome(S) {
     h("p", { text: "Unseen test: the switch rule's setting is picked using the first half of the history, then tested on the second half it never saw. Green dot = it beat holding either stock. Amber = beat holding both but not the best one. Red = fell apart." }),
     h("p", { text: "👯 Twins are two companies in the same business, which normally move together. ⚔️ Opposites are things that often move against each other, like oil v solar. The switch rule bets the gap between them goes back to normal, which works better on twins: with opposites the gap can keep growing for months." }),
     h("p", { text: "Few trades = weak evidence. A pair that won 2 out of 3 trades could easily be luck. Check the trade count on the pair's own screen." }),
+    h("p", { text: "Stale means the latest price download failed for that pair. The previous figures stay on the list, with the time the failure was noticed, so the pair doesn't vanish." }),
     h("p", { text: "Tesla/SpaceX has about 5 months of history. The others have 2 years, so their tests mean a lot more." }),
     h("p", { text: "Google A / Google C is the same company with two share types. It's the closest thing to real arbitrage, but the gap is far too small to make money on after costs. It's there as a reference." })
   ]));
@@ -318,6 +326,9 @@ function renderDetail(d) {
   setUpdated(upd, d.updated_utc);
 
   var app = document.getElementById("app"); app.innerHTML = "";
+  if (d.stale) app.appendChild(h("div", { class: "card", style: "border-color:#fbbf24" }, [
+    h("div", { class: "note", style: "margin:0", text: "Stale prices from " + shortDate(d.last_date, true) + " — the latest download failed, so the previous figures were kept" + (d.stale_since ? " (" + ago(d.stale_since) + ")" : "") + "." })
+  ]));
   var bands = (rot.table || []).map(function (x) { return x.band; });
   if (!bands.length) bands = [1, 1.5, 2];
   var trN = TRUST[d.id], star = (trN && trN.band_now) || rot.best_band;

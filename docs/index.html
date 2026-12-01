@@ -44,6 +44,7 @@
   .mini .l { font-size:11px; color:var(--dim); font-weight:600; }
   .mini .v { font-size:16px; font-weight:800; margin-top:1px; }
   .verdict { display:flex; align-items:center; gap:8px; margin-top:8px; font-size:13px; font-weight:700; }
+  .downgrade { font-size:12px; font-weight:700; color:var(--dim); margin-top:6px; line-height:1.35; }
   .dot { width:12px; height:12px; border-radius:50%; flex:none; }
   .crown { border-width:2px; }
   .badge { display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:900; letter-spacing:.06em; border-radius:999px; padding:4px 10px; margin-bottom:8px; }
@@ -157,6 +158,16 @@ function staleNote(p) {
   var when = p.stale_since ? " (" + ago(p.stale_since) + ")" : "";
   return h("div", { class: "note", text: "Stale" + when + " — last good prices kept" });
 }
+/* Daily "works" ignores the 0.2% switch cost. The weekly badge is the one to trust. */
+function weeklyOverrules(tone, id) {
+  var tr = TRUST[id];
+  if (!tr || tr.skip || !tr.badge || tr.badge === "new" || tr.badge === "green") return false;
+  return tone === "works";
+}
+function downgradeLine(id) {
+  var tr = TRUST[id], b = BADGE[tr.badge] || BADGE.red;
+  return "Quick test said it held up. Weekly verdict wins: " + b.d + ".";
+}
 function rankScore(p) {
   var tr = TRUST[p.id];
   var b = tr ? { green: 3, amber: 2, new: 1, red: 0 }[tr.badge] : 1;
@@ -220,7 +231,8 @@ function renderHome(S) {
       (tr && !tr.skip) ? h("div", { class: "verdict" }, [h("span", { class: "dot", style: "background:" + bc }),
         h("span", {}, [h("span", { class: "dim", text: Math.round(tr.test_years) + " yrs: " }),
           h("span", { class: gc(tr.rule_pct - tr.both_pct), text: pc0(tr.rule_pct) }), h("span", { class: "dim", text: " v " + pc0(tr.both_pct) + " holding both" })])])
-        : h("div", { class: "verdict" }, [h("span", { class: "dot", style: "background:#94a3b8" }), h("span", { class: "dim", text: "Too new for the tough test" })])
+        : h("div", { class: "verdict" }, [h("span", { class: "dot", style: "background:#94a3b8" }), h("span", { class: "dim", text: "Too new for the tough test" })]),
+      weeklyOverrules(p.tone, p.id) ? h("div", { class: "downgrade", text: downgradeLine(p.id) }) : null
     ]);
     app.appendChild(card);
   });
@@ -230,7 +242,7 @@ function renderHome(S) {
     h("p", { text: "Badges come from the tough test, re-run every Saturday on up to 5 years of prices. Every 3 months it picks its setting using only the past, then trades the next 3 months blind, paying 0.2% every time it switches. 🟢 Trusted = beat at least 90% of 1,000 random switchers (monkeys), clearly beat holding both, and won at least 3 years in 4. 🟡 Maybe = some edge. 🔴 = no better than random, or a one-year wonder." }),
     h("p", { text: "Each card is two stocks that usually move together. The line is the first stock's price divided by the second's, over the last 3 months. Its colour shows what the switch rule would hold now: blue = the first stock, orange = the second." }),
     h("p", { text: "In step: how often they move together (100% = always). Snaps back: roughly how many trading days it takes for a stretched gap to halve. Smaller is better for pair trading." }),
-    h("p", { text: "Unseen test: the switch rule's setting is picked using the first half of the history, then tested on the second half it never saw. Green dot = it beat holding either stock. Amber = beat holding both but not the best one. Red = fell apart." }),
+    h("p", { text: "Quick test: the switch rule's setting is picked on the first half of the last 2 years, then checked on the second half. It does not charge a switch cost, so it can say a pair held up — Exxon/Chevron and Shell/BP do — while the weekly badge is red. When they disagree, the weekly verdict is the one that counts. The weekly test charges 0.2% every switch and checks the result against random switchers." }),
     h("p", { text: "👯 Twins are two companies in the same business, which normally move together. ⚔️ Opposites are things that often move against each other, like oil v solar. The switch rule bets the gap between them goes back to normal, which works better on twins: with opposites the gap can keep growing for months." }),
     h("p", { text: "Few trades = weak evidence. A pair that won 2 out of 3 trades could easily be luck. Check the trade count on the pair's own screen." }),
     h("p", { text: "Stale means the latest price download failed for that pair. The previous figures stay on the list, with the time the failure was noticed, so the pair doesn't vanish." }),
@@ -329,6 +341,15 @@ function renderDetail(d) {
   if (d.stale) app.appendChild(h("div", { class: "card", style: "border-color:#fbbf24" }, [
     h("div", { class: "note", style: "margin:0", text: "Stale prices from " + shortDate(d.last_date, true) + " — the latest download failed, so the previous figures were kept" + (d.stale_since ? " (" + ago(d.stale_since) + ")" : "") + "." })
   ]));
+  var overruled = weeklyOverrules(rot && rot.tone, d.id);
+  if (overruled) {
+    var bTop = BADGE[TRUST[d.id].badge] || BADGE.red;
+    app.appendChild(h("div", { class: "card", style: "border-color:" + bTop.c }, [
+      badgeEl(TRUST[d.id].badge),
+      h("div", { style: "font-size:16px;font-weight:800;margin-bottom:6px", text: bTop.d }),
+      h("div", { class: "downgrade", style: "margin:0", text: "The quick test said this held up (\"" + (rot.verdict || "Held up") + "\"). That test skips the 0.2% switch cost and the monkey check, so it is overruled." })
+    ]));
+  }
   var bands = (rot.table || []).map(function (x) { return x.band; });
   if (!bands.length) bands = [1, 1.5, 2];
   var trN = TRUST[d.id], star = (trN && trN.band_now) || rot.best_band;
@@ -352,8 +373,10 @@ function renderDetail(d) {
       ["±" + x, x === star ? h("span", { class: "star", text: "★" }) : null]));
   });
   var holdTile = function (label, v, mine, col) {
-    return h("div", { class: "tile" + (mine ? (v >= 100 ? " win" : " lose") : "") }, [
-      h("div", { class: "l", style: col ? "color:" + col : "", text: label }), h("div", { class: "v " + (v >= 100 ? "g" : "r"), text: money(v) })]);
+    var tone = mine && !overruled ? (v >= 100 ? " win" : " lose") : "";
+    return h("div", { class: "tile" + tone }, [
+      h("div", { class: "l", style: col ? "color:" + col : "", text: label }),
+      h("div", { class: "v " + (overruled && mine ? "" : (v >= 100 ? "g" : "r")), text: money(v) })]);
   };
   var chartCard = h("div", { class: "card" }, [chips,
     h("div", { class: "legend" }, [

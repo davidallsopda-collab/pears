@@ -20,7 +20,7 @@ import math
 import os
 import sys
 import time
-from datetime import datetime, timezone, timedelta
+from datetime import date, datetime, timezone, timedelta
 
 import pairs   # the maths lives there
 
@@ -29,6 +29,84 @@ LIST_FILE = os.path.join(HERE, "pears_list.json")
 OUT_DIR = os.path.join(HERE, "docs")
 YEARS = 2
 RETRY_PAUSE_SEC = 3  # long enough for Yahoo's price cache to unlock
+
+
+def _nth_weekday(year, month, weekday, n):
+    """The nth weekday of a month. weekday: Monday is 0. n starts at 1."""
+    first = date(year, month, 1)
+    shift = (weekday - first.weekday()) % 7
+    return first + timedelta(days=shift + 7 * (n - 1))
+
+
+def _last_weekday(year, month, weekday):
+    nxt = date(year + 1, 1, 1) if month == 12 else date(year, month + 1, 1)
+    last = nxt - timedelta(days=1)
+    return last - timedelta(days=(last.weekday() - weekday) % 7)
+
+
+def _easter(year):
+    """Easter Sunday on the Gregorian calendar."""
+    a = year % 19
+    b, c = divmod(year, 100)
+    d, e = divmod(b, 4)
+    f = (b + 8) // 25
+    g = (b - f + 1) // 3
+    h = (19 * a + b - d - g + 15) % 30
+    i, k = divmod(c, 4)
+    l = (32 + 2 * e + 2 * i - h - k) % 7
+    m = (a + 11 * h + 22 * l) // 451
+    month, day = divmod(h + l - 7 * m + 114, 31)
+    return date(year, month, day + 1)
+
+
+def _observed(d):
+    """Saturday is taken on Friday, Sunday on Monday. Weekdays stay put."""
+    if d.weekday() == 5:
+        return d - timedelta(days=1)
+    if d.weekday() == 6:
+        return d + timedelta(days=1)
+    return d
+
+
+def nyse_full_holidays(year):
+    """Full-day NYSE closures for a calendar year. Early closes are not included.
+
+    New Year's Day on a Saturday is not observed (NYSE's published rule: 1 Jan 2028
+    does not close 31 Dec 2027). Every other Saturday holiday moves to Friday.
+    """
+    holidays = {
+        _nth_weekday(year, 1, 0, 3),          # Martin Luther King Jr. Day
+        _nth_weekday(year, 2, 0, 3),          # Washington's Birthday
+        _easter(year) - timedelta(days=2),   # Good Friday
+        _last_weekday(year, 5, 0),            # Memorial Day
+        _observed(date(year, 6, 19)),         # Juneteenth
+        _observed(date(year, 7, 4)),          # Independence Day
+        _nth_weekday(year, 9, 0, 1),          # Labor Day
+        _nth_weekday(year, 11, 3, 4),         # Thanksgiving
+        _observed(date(year, 12, 25)),        # Christmas
+    }
+    new_year = date(year, 1, 1)
+    if new_year.weekday() == 6:               # Sunday -> Monday 2 January
+        holidays.add(date(year, 1, 2))
+    elif new_year.weekday() != 5:             # a Saturday New Year's is not observed
+        holidays.add(new_year)
+    return holidays
+
+
+def is_nyse_full_holiday(day):
+    return day in nyse_full_holidays(day.year)
+
+
+def market_holiday_today(now=None):
+    """True when the US market is shut all day. Uses the New York date."""
+    from zoneinfo import ZoneInfo
+    if now is None:
+        now = datetime.now(ZoneInfo("America/New_York"))
+    elif now.tzinfo is None:
+        now = now.replace(tzinfo=ZoneInfo("America/New_York"))
+    else:
+        now = now.astimezone(ZoneInfo("America/New_York"))
+    return is_nyse_full_holiday(now.date())
 
 
 def half_life(ratio, mid):
@@ -275,7 +353,13 @@ def collect_rows(plist, close, prev, when, out_dir=None, bands=None):
     return rows
 
 
-def main():
+def main(now=None):
+    # A full-day US holiday has no new prices. Leave the published files alone and
+    # exit 0, so the GitHub job stays green and does not commit an empty update.
+    # Early closes (the Friday after Thanksgiving, Christmas Eve) still update.
+    if market_holiday_today(now):
+        print("US market holiday - leaving the published numbers as they are.")
+        return 0
     # Always update: GitHub's timer is unreliable, so any run that does fire should
     # refresh the numbers (outside market hours that means the latest closing prices).
     with open(LIST_FILE, encoding="utf-8") as f:

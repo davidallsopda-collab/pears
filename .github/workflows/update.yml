@@ -19,7 +19,8 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install libraries
-        run: pip install yfinance pandas
+        # Pinned to the versions that last updated the site successfully (1 Dec 2026).
+        run: pip install yfinance==1.8.0 pandas==3.1.2
       - name: Run Pears
         run: python pears.py
       - name: Save results

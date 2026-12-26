@@ -1,6 +1,6 @@
 {
  "meta": {
-  "updated_utc": "2026-12-12T23:11:58+00:00",
+  "updated_utc": "2026-12-26T14:16:09+00:00",
   "cost_per_switch": 0.002,
   "window": 20,
   "warmup_days": 252,
@@ -26,48 +26,49 @@
     "Mastercard"
    ],
    "kind": "twins",
-   "from": "2023-01-11",
-   "to": "2026-12-11",
+   "from": "2023-01-25",
+   "to": "2026-12-24",
    "test_years": 3.9,
-   "rule_pct": 92.3,
-   "rule_per_year": 18.3,
-   "hold_a_pct": 99.3,
-   "hold_b_pct": 79.0,
-   "both_pct": 89.1,
-   "switches": 11,
-   "switches_per_year": 2.8,
-   "monkey_median_pct": 84.4,
-   "beats_monkeys": 69,
-   "trust": "meh",
-   "years_beat_both": 2,
+   "rule_pct": 78.6,
+   "rule_per_year": 16.0,
+   "hold_a_pct": 105.1,
+   "hold_b_pct": 83.3,
+   "both_pct": 94.2,
+   "switches": 27,
+   "switches_per_year": 6.9,
+   "monkey_median_pct": 83.7,
+   "beats_monkeys": 38,
+   "trust": "no edge",
+   "years_beat_both": 1,
    "years_total": 4,
    "by_year": [
     {
      "year": "2023",
-     "rule": 23.0,
-     "both": 15.8,
+     "rule": 16.8,
+     "both": 14.4,
      "beat": true
     },
     {
      "year": "2024",
-     "rule": 21.8,
+     "rule": 19.7,
      "both": 24.3,
      "beat": false
     },
     {
      "year": "2025",
-     "rule": 8.0,
+     "rule": 7.3,
      "both": 11.1,
      "beat": false
     },
     {
      "year": "2026",
-     "rule": 22.0,
-     "both": 21.6,
-     "beat": true
+     "rule": 22.2,
+     "both": 26.3,
+     "beat": false
     }
    ],
    "bands_used": [
+    1.0,
     2.5
    ],
    "band_now": 2.5,
@@ -80,26 +81,26 @@
     "Pepsi"
    ],
    "kind": "twins",
-   "from": "2023-01-11",
-   "to": "2026-12-11",
+   "from": "2023-01-25",
+   "to": "2026-12-24",
    "test_years": 3.9,
-   "rule_pct": 13.7,
-   "rule_per_year": 3.3,
-   "hold_a_pct": 70.4,
-   "hold_b_pct": -13.5,
-   "both_pct": 28.5,
+   "rule_pct": 23.6,
+   "rule_per_year": 5.6,
+   "hold_a_pct": 73.2,
+   "hold_b_pct": -5.1,
+   "both_pct": 34.1,
    "switches": 12,
    "switches_per_year": 3.1,
-   "monkey_median_pct": 18.7,
-   "beats_monkeys": 40,
+   "monkey_median_pct": 24.0,
+   "beats_monkeys": 50,
    "trust": "no edge",
    "years_beat_both": 3,
    "years_total": 4,
    "by_year": [
     {
      "year": "2023",
-     "rule": 1.0,
-     "both": -1.9,
+     "rule": 3.6,
+     "both": 0.7,
      "beat": true
     },
     {
@@ -116,8 +117,8 @@
     },
     {
      "year": "2026",
-     "rule": 19.3,
-     "both": 18.9,
+     "rule": 26.4,
+     "both": 21.7,
      "beat": true
     }
    ],
@@ -135,33 +136,33 @@
     "Chevron"
    ],
    "kind": "twins",
-   "from": "2023-01-11",
-   "to": "2026-12-11",
+   "from": "2023-01-25",
+   "to": "2026-12-24",
    "test_years": 3.9,
-   "rule_pct": 44.9,
-   "rule_per_year": 10.0,
-   "hold_a_pct": 55.9,
-   "hold_b_pct": 33.2,
-   "both_pct": 44.5,
-   "switches": 23,
-   "switches_per_year": 5.9,
-   "monkey_median_pct": 37.0,
-   "beats_monkeys": 67,
-   "trust": "meh",
-   "years_beat_both": 1,
+   "rule_pct": 56.8,
+   "rule_per_year": 12.2,
+   "hold_a_pct": 61.0,
+   "hold_b_pct": 37.7,
+   "both_pct": 49.3,
+   "switches": 16,
+   "switches_per_year": 4.1,
+   "monkey_median_pct": 43.1,
+   "beats_monkeys": 77,
+   "trust": "promising",
+   "years_beat_both": 2,
    "years_total": 4,
    "by_year": [
     {
      "year": "2023",
-     "rule": -11.0,
-     "both": -9.3,
+     "rule": -11.7,
+     "both": -11.1,
      "beat": false
     },
     {
      "year": "2024",
-     "rule": 2.1,
+     "rule": 7.1,
      "both": 4.9,
-     "beat": false
+     "beat": true
     },
     {
      "year": "2025",
@@ -171,18 +172,17 @@
     },
     {
      "year": "2026",
-     "rule": 42.3,
-     "both": 29.8,
+     "rule": 48.1,
+     "both": 36.7,
      "beat": true
     }
    ],
    "bands_used": [
-    1.5,
     1.75,
     2.5
    ],
-   "band_now": 1.75,
-   "badge": "red"
+   "band_now": 2.5,
+   "badge": "amber"
   },
   {
    "id": "SHEL-BP",
@@ -191,26 +191,26 @@
     "BP"
    ],
    "kind": "twins",
-   "from": "2023-01-11",
-   "to": "2026-12-11",
+   "from": "2023-01-25",
+   "to": "2026-12-24",
    "test_years": 3.9,
-   "rule_pct": 50.3,
-   "rule_per_year": 11.0,
-   "hold_a_pct": 83.5,
-   "hold_b_pct": 46.4,
-   "both_pct": 64.9,
+   "rule_pct": 54.6,
+   "rule_per_year": 11.8,
+   "hold_a_pct": 98.0,
+   "hold_b_pct": 51.4,
+   "both_pct": 74.7,
    "switches": 34,
    "switches_per_year": 8.7,
-   "monkey_median_pct": 52.5,
-   "beats_monkeys": 47,
+   "monkey_median_pct": 60.9,
+   "beats_monkeys": 38,
    "trust": "no edge",
    "years_beat_both": 1,
    "years_total": 4,
    "by_year": [
     {
      "year": "2023",
-     "rule": 6.4,
-     "both": 10.9,
+     "rule": 5.8,
+     "both": 11.7,
      "beat": false
     },
     {
@@ -227,8 +227,8 @@
     },
     {
      "year": "2026",
-     "rule": 34.6,
-     "both": 24.7,
+     "rule": 39.3,
+     "both": 30.9,
      "beat": true
     }
    ],
@@ -238,7 +238,7 @@
     1.5,
     1.75
    ],
-   "band_now": 1.75,
+   "band_now": 1.5,
    "badge": "red"
   },
   {
@@ -248,26 +248,26 @@
     "Lowe's"
    ],
    "kind": "twins",
-   "from": "2023-01-11",
-   "to": "2026-12-11",
+   "from": "2023-01-25",
+   "to": "2026-12-24",
    "test_years": 3.9,
-   "rule_pct": 0.3,
-   "rule_per_year": 0.1,
-   "hold_a_pct": 16.7,
-   "hold_b_pct": 18.9,
-   "both_pct": 17.8,
-   "switches": 6,
-   "switches_per_year": 1.5,
-   "monkey_median_pct": 15.5,
-   "beats_monkeys": 9,
+   "rule_pct": -2.5,
+   "rule_per_year": -0.6,
+   "hold_a_pct": 16.3,
+   "hold_b_pct": 14.9,
+   "both_pct": 15.6,
+   "switches": 5,
+   "switches_per_year": 1.3,
+   "monkey_median_pct": 14.2,
+   "beats_monkeys": 7,
    "trust": "no edge",
    "years_beat_both": 0,
    "years_total": 4,
    "by_year": [
     {
      "year": "2023",
-     "rule": 5.6,
-     "both": 8.6,
+     "rule": 7.0,
+     "both": 11.0,
      "beat": false
     },
     {
@@ -284,8 +284,8 @@
     },
     {
      "year": "2026",
-     "rule": -2.9,
-     "both": -1.2,
+     "rule": -6.9,
+     "both": -5.2,
      "beat": false
     }
    ],
@@ -302,31 +302,31 @@
     "AMD"
    ],
    "kind": "twins",
-   "from": "2023-01-11",
-   "to": "2026-12-11",
+   "from": "2023-01-25",
+   "to": "2026-12-24",
    "test_years": 3.9,
-   "rule_pct": 146.0,
-   "rule_per_year": 26.0,
-   "hold_a_pct": 701.0,
-   "hold_b_pct": 508.6,
-   "both_pct": 604.8,
-   "switches": 17,
-   "switches_per_year": 4.4,
-   "monkey_median_pct": 568.2,
-   "beats_monkeys": 5,
+   "rule_pct": 222.8,
+   "rule_per_year": 35.0,
+   "hold_a_pct": 637.6,
+   "hold_b_pct": 542.2,
+   "both_pct": 589.9,
+   "switches": 21,
+   "switches_per_year": 5.4,
+   "monkey_median_pct": 581.2,
+   "beats_monkeys": 8,
    "trust": "no edge",
    "years_beat_both": 1,
    "years_total": 4,
    "by_year": [
     {
      "year": "2023",
-     "rule": 79.2,
-     "both": 161.5,
+     "rule": 77.2,
+     "both": 126.6,
      "beat": false
     },
     {
      "year": "2024",
-     "rule": -8.4,
+     "rule": 9.3,
      "both": 83.0,
      "beat": false
     },
@@ -338,18 +338,17 @@
     },
     {
      "year": "2026",
-     "rule": -20.0,
-     "both": 27.9,
+     "rule": -11.0,
+     "both": 45.3,
      "beat": false
     }
    ],
    "bands_used": [
-    1.0,
+    1.25,
     1.5,
-    2.0,
     2.5
    ],
-   "band_now": 2.0,
+   "band_now": 1.5,
    "badge": "red"
   },
   {
@@ -359,27 +358,27 @@
     "Marvell"
    ],
    "kind": "twins",
-   "from": "2023-01-11",
-   "to": "2026-12-11",
+   "from": "2023-01-25",
+   "to": "2026-12-24",
    "test_years": 3.9,
-   "rule_pct": 194.6,
-   "rule_per_year": 31.9,
-   "hold_a_pct": 538.1,
-   "hold_b_pct": 292.1,
-   "both_pct": 415.1,
-   "switches": 20,
-   "switches_per_year": 5.1,
-   "monkey_median_pct": 376.1,
-   "beats_monkeys": 20,
+   "rule_pct": 174.7,
+   "rule_per_year": 29.6,
+   "hold_a_pct": 616.7,
+   "hold_b_pct": 280.3,
+   "both_pct": 448.5,
+   "switches": 23,
+   "switches_per_year": 5.9,
+   "monkey_median_pct": 400.5,
+   "beats_monkeys": 15,
    "trust": "no edge",
-   "years_beat_both": 3,
+   "years_beat_both": 2,
    "years_total": 4,
    "by_year": [
     {
      "year": "2023",
-     "rule": 89.5,
-     "both": 77.5,
-     "beat": true
+     "rule": 63.7,
+     "both": 68.3,
+     "beat": false
     },
     {
      "year": "2024",
@@ -395,8 +394,8 @@
     },
     {
      "year": "2026",
-     "rule": -41.7,
-     "both": 34.1,
+     "rule": -37.1,
+     "both": 47.7,
      "beat": false
     }
    ],
@@ -415,51 +414,50 @@
     "Bank of America"
    ],
    "kind": "twins",
-   "from": "2023-01-11",
-   "to": "2026-12-11",
+   "from": "2023-01-25",
+   "to": "2026-12-24",
    "test_years": 3.9,
-   "rule_pct": 84.9,
-   "rule_per_year": 17.1,
-   "hold_a_pct": 136.3,
-   "hold_b_pct": 45.9,
-   "both_pct": 91.1,
-   "switches": 35,
-   "switches_per_year": 9.0,
-   "monkey_median_pct": 71.9,
-   "beats_monkeys": 69,
+   "rule_pct": 90.6,
+   "rule_per_year": 18.0,
+   "hold_a_pct": 143.9,
+   "hold_b_pct": 50.6,
+   "both_pct": 97.3,
+   "switches": 43,
+   "switches_per_year": 11.0,
+   "monkey_median_pct": 76.8,
+   "beats_monkeys": 67,
    "trust": "meh",
    "years_beat_both": 3,
    "years_total": 4,
    "by_year": [
     {
      "year": "2023",
-     "rule": -4.3,
-     "both": 12.8,
+     "rule": -3.7,
+     "both": 12.3,
      "beat": false
     },
     {
      "year": "2024",
-     "rule": 52.3,
+     "rule": 50.4,
      "both": 37.8,
      "beat": true
     },
     {
      "year": "2025",
-     "rule": 37.5,
+     "rule": 36.2,
      "both": 32.1,
      "beat": true
     },
     {
      "year": "2026",
-     "rule": -10.4,
-     "both": -11.1,
+     "rule": -6.2,
+     "both": -7.8,
      "beat": true
     }
    ],
    "bands_used": [
     1.0,
     1.25,
-    1.75,
     2.5
    ],
    "band_now": 1.0,
@@ -472,31 +470,31 @@
     "Morgan Stanley"
    ],
    "kind": "twins",
-   "from": "2023-01-11",
-   "to": "2026-12-11",
+   "from": "2023-01-25",
+   "to": "2026-12-24",
    "test_years": 3.9,
-   "rule_pct": 146.6,
-   "rule_per_year": 26.0,
-   "hold_a_pct": 139.3,
-   "hold_b_pct": 105.2,
-   "both_pct": 122.3,
-   "switches": 49,
-   "switches_per_year": 12.6,
-   "monkey_median_pct": 101.2,
-   "beats_monkeys": 93,
+   "rule_pct": 182.4,
+   "rule_per_year": 30.5,
+   "hold_a_pct": 157.9,
+   "hold_b_pct": 99.6,
+   "both_pct": 128.7,
+   "switches": 55,
+   "switches_per_year": 14.1,
+   "monkey_median_pct": 103.7,
+   "beats_monkeys": 100,
    "trust": "strong",
-   "years_beat_both": 3,
+   "years_beat_both": 4,
    "years_total": 4,
    "by_year": [
     {
      "year": "2023",
-     "rule": 2.0,
-     "both": 8.8,
-     "beat": false
+     "rule": 11.0,
+     "both": 7.6,
+     "beat": true
     },
     {
      "year": "2024",
-     "rule": 46.7,
+     "rule": 48.6,
      "both": 44.9,
      "beat": true
     },
@@ -508,14 +506,13 @@
     },
     {
      "year": "2026",
-     "rule": 2.7,
-     "both": -10.2,
+     "rule": 6.8,
+     "both": -6.9,
      "beat": true
     }
    ],
    "bands_used": [
-    1.0,
-    2.5
+    1.0
    ],
    "band_now": 1.0,
    "badge": "green"
@@ -527,27 +524,27 @@
     "Northrop"
    ],
    "kind": "twins",
-   "from": "2023-01-11",
-   "to": "2026-12-11",
+   "from": "2023-01-25",
+   "to": "2026-12-24",
    "test_years": 3.9,
-   "rule_pct": 24.5,
-   "rule_per_year": 5.8,
-   "hold_a_pct": 46.5,
-   "hold_b_pct": 23.3,
-   "both_pct": 34.9,
-   "switches": 16,
-   "switches_per_year": 4.1,
-   "monkey_median_pct": 29.4,
-   "beats_monkeys": 43,
-   "trust": "no edge",
+   "rule_pct": 44.6,
+   "rule_per_year": 9.9,
+   "hold_a_pct": 52.9,
+   "hold_b_pct": 34.3,
+   "both_pct": 43.6,
+   "switches": 17,
+   "switches_per_year": 4.4,
+   "monkey_median_pct": 39.5,
+   "beats_monkeys": 57,
+   "trust": "meh",
    "years_beat_both": 2,
    "years_total": 4,
    "by_year": [
     {
      "year": "2023",
-     "rule": -0.9,
-     "both": -1.5,
-     "beat": true
+     "rule": 1.8,
+     "both": 2.6,
+     "beat": false
     },
     {
      "year": "2024",
@@ -563,9 +560,9 @@
     },
     {
      "year": "2026",
-     "rule": 10.2,
-     "both": 12.2,
-     "beat": false
+     "rule": 24.6,
+     "both": 14.9,
+     "beat": true
     }
    ],
    "bands_used": [
@@ -583,26 +580,26 @@
     "FedEx"
    ],
    "kind": "twins",
-   "from": "2023-01-11",
-   "to": "2026-12-11",
+   "from": "2023-01-25",
+   "to": "2026-12-24",
    "test_years": 3.9,
-   "rule_pct": 31.4,
-   "rule_per_year": 7.3,
-   "hold_a_pct": -25.5,
-   "hold_b_pct": 107.4,
-   "both_pct": 41.0,
+   "rule_pct": 41.2,
+   "rule_per_year": 9.3,
+   "hold_a_pct": -19.7,
+   "hold_b_pct": 122.1,
+   "both_pct": 51.2,
    "switches": 51,
    "switches_per_year": 13.1,
-   "monkey_median_pct": 14.3,
-   "beats_monkeys": 74,
-   "trust": "meh",
+   "monkey_median_pct": 19.6,
+   "beats_monkeys": 77,
+   "trust": "promising",
    "years_beat_both": 2,
    "years_total": 4,
    "by_year": [
     {
      "year": "2023",
-     "rule": 12.1,
-     "both": 12.0,
+     "rule": 15.1,
+     "both": 14.8,
      "beat": true
     },
     {
@@ -619,8 +616,8 @@
     },
     {
      "year": "2026",
-     "rule": 16.1,
-     "both": 21.4,
+     "rule": 21.5,
+     "both": 27.3,
      "beat": false
     }
    ],
@@ -637,31 +634,31 @@
     "United"
    ],
    "kind": "twins",
-   "from": "2023-01-11",
-   "to": "2026-12-11",
+   "from": "2023-01-25",
+   "to": "2026-12-24",
    "test_years": 3.9,
-   "rule_pct": 130.2,
-   "rule_per_year": 23.8,
-   "hold_a_pct": 132.9,
-   "hold_b_pct": 137.2,
-   "both_pct": 135.1,
-   "switches": 49,
-   "switches_per_year": 12.6,
-   "monkey_median_pct": 114.6,
-   "beats_monkeys": 65,
+   "rule_pct": 119.3,
+   "rule_per_year": 22.3,
+   "hold_a_pct": 122.3,
+   "hold_b_pct": 115.4,
+   "both_pct": 118.8,
+   "switches": 30,
+   "switches_per_year": 7.7,
+   "monkey_median_pct": 104.1,
+   "beats_monkeys": 64,
    "trust": "meh",
    "years_beat_both": 1,
    "years_total": 4,
    "by_year": [
     {
      "year": "2023",
-     "rule": -12.7,
-     "both": -3.8,
+     "rule": -9.9,
+     "both": -7.6,
      "beat": false
     },
     {
      "year": "2024",
-     "rule": 83.2,
+     "rule": 75.1,
      "both": 94.8,
      "beat": false
     },
@@ -673,13 +670,15 @@
     },
     {
      "year": "2026",
-     "rule": 11.4,
-     "both": 12.7,
+     "rule": 7.5,
+     "both": 9.6,
      "beat": false
     }
    ],
    "bands_used": [
-    1.0
+    1.0,
+    1.25,
+    2.5
    ],
    "band_now": 1.0,
    "badge": "red"
@@ -691,51 +690,50 @@
     "Rio Tinto"
    ],
    "kind": "twins",
-   "from": "2023-01-11",
-   "to": "2026-12-11",
+   "from": "2023-01-25",
+   "to": "2026-12-24",
    "test_years": 3.9,
-   "rule_pct": 29.9,
-   "rule_per_year": 6.9,
-   "hold_a_pct": 30.3,
-   "hold_b_pct": 33.2,
-   "both_pct": 31.7,
-   "switches": 37,
-   "switches_per_year": 9.5,
-   "monkey_median_pct": 22.3,
-   "beats_monkeys": 70,
-   "trust": "meh",
+   "rule_pct": 27.1,
+   "rule_per_year": 6.3,
+   "hold_a_pct": 27.8,
+   "hold_b_pct": 24.4,
+   "both_pct": 26.1,
+   "switches": 42,
+   "switches_per_year": 10.8,
+   "monkey_median_pct": 15.8,
+   "beats_monkeys": 77,
+   "trust": "promising",
    "years_beat_both": 2,
    "years_total": 4,
    "by_year": [
     {
      "year": "2023",
-     "rule": 8.0,
-     "both": 6.2,
+     "rule": 1.9,
+     "both": 0.6,
      "beat": true
     },
     {
      "year": "2024",
-     "rule": -24.0,
+     "rule": -22.7,
      "both": -19.7,
      "beat": false
     },
     {
      "year": "2025",
-     "rule": 39.5,
+     "rule": 39.2,
      "both": 34.9,
      "beat": true
     },
     {
      "year": "2026",
-     "rule": 11.2,
-     "both": 13.4,
+     "rule": 13.6,
+     "both": 14.8,
      "beat": false
     }
    ],
    "bands_used": [
     1.0,
-    1.25,
-    1.5
+    1.25
    ],
    "band_now": 1.0,
    "badge": "red"
@@ -747,26 +745,26 @@
     "Colgate"
    ],
    "kind": "twins",
-   "from": "2023-01-11",
-   "to": "2026-12-11",
+   "from": "2023-01-25",
+   "to": "2026-12-24",
    "test_years": 3.9,
-   "rule_pct": 39.8,
-   "rule_per_year": 9.0,
-   "hold_a_pct": 27.5,
-   "hold_b_pct": 37.8,
-   "both_pct": 32.6,
-   "switches": 13,
-   "switches_per_year": 3.3,
-   "monkey_median_pct": 29.6,
-   "beats_monkeys": 74,
+   "rule_pct": 41.3,
+   "rule_per_year": 9.3,
+   "hold_a_pct": 37.4,
+   "hold_b_pct": 38.9,
+   "both_pct": 38.1,
+   "switches": 11,
+   "switches_per_year": 2.8,
+   "monkey_median_pct": 33.5,
+   "beats_monkeys": 67,
    "trust": "meh",
    "years_beat_both": 2,
    "years_total": 4,
    "by_year": [
     {
      "year": "2023",
-     "rule": -0.1,
-     "both": 2.9,
+     "rule": 1.3,
+     "both": 6.3,
      "beat": false
     },
     {
@@ -783,8 +781,8 @@
     },
     {
      "year": "2026",
-     "rule": 24.8,
-     "both": 26.5,
+     "rule": 24.3,
+     "both": 27.5,
      "beat": false
     }
    ],
@@ -792,7 +790,7 @@
     2.5
    ],
    "band_now": 2.5,
-   "badge": "amber"
+   "badge": "red"
   },
   {
    "id": "COST-WMT",
@@ -801,26 +799,26 @@
     "Walmart"
    ],
    "kind": "twins",
-   "from": "2023-01-11",
-   "to": "2026-12-11",
+   "from": "2023-01-25",
+   "to": "2026-12-24",
    "test_years": 3.9,
-   "rule_pct": 224.2,
-   "rule_per_year": 35.2,
-   "hold_a_pct": 133.4,
-   "hold_b_pct": 166.6,
-   "both_pct": 150.0,
+   "rule_pct": 221.2,
+   "rule_per_year": 34.9,
+   "hold_a_pct": 130.9,
+   "hold_b_pct": 174.9,
+   "both_pct": 152.9,
    "switches": 11,
    "switches_per_year": 2.8,
-   "monkey_median_pct": 145.2,
-   "beats_monkeys": 95,
+   "monkey_median_pct": 144.8,
+   "beats_monkeys": 94,
    "trust": "strong",
    "years_beat_both": 3,
    "years_total": 4,
    "by_year": [
     {
      "year": "2023",
-     "rule": 24.6,
-     "both": 25.0,
+     "rule": 22.9,
+     "both": 25.5,
      "beat": false
     },
     {
@@ -837,8 +835,8 @@
     },
     {
      "year": "2026",
-     "rule": 20.9,
-     "both": 19.0,
+     "rule": 21.4,
+     "both": 19.4,
      "beat": true
     }
    ],
@@ -855,51 +853,51 @@
     "Google C"
    ],
    "kind": "twins",
-   "from": "2023-01-11",
-   "to": "2026-12-11",
+   "from": "2023-01-25",
+   "to": "2026-12-24",
    "test_years": 3.9,
-   "rule_pct": 191.1,
-   "rule_per_year": 31.5,
-   "hold_a_pct": 196.8,
-   "hold_b_pct": 190.0,
-   "both_pct": 193.4,
-   "switches": 27,
-   "switches_per_year": 6.9,
-   "monkey_median_pct": 177.3,
+   "rule_pct": 200.8,
+   "rule_per_year": 32.6,
+   "hold_a_pct": 210.8,
+   "hold_b_pct": 202.0,
+   "both_pct": 206.4,
+   "switches": 33,
+   "switches_per_year": 8.5,
+   "monkey_median_pct": 186.2,
    "beats_monkeys": 100,
    "trust": "strong",
-   "years_beat_both": 1,
+   "years_beat_both": 0,
    "years_total": 4,
    "by_year": [
     {
      "year": "2023",
-     "rule": 52.0,
-     "both": 52.7,
+     "rule": 45.7,
+     "both": 46.2,
      "beat": false
     },
     {
      "year": "2024",
-     "rule": 36.5,
+     "rule": 36.2,
      "both": 37.2,
      "beat": false
     },
     {
      "year": "2025",
-     "rule": 64.6,
+     "rule": 64.2,
      "both": 65.6,
      "beat": false
     },
     {
      "year": "2026",
-     "rule": -14.7,
-     "both": -15.1,
-     "beat": true
+     "rule": -7.5,
+     "both": -7.4,
+     "beat": false
     }
    ],
    "bands_used": [
-    1.75
+    1.5
    ],
-   "band_now": 1.75,
+   "band_now": 1.5,
    "badge": "red"
   },
   {
@@ -909,49 +907,50 @@
     "First Solar"
    ],
    "kind": "opposites",
-   "from": "2023-01-11",
-   "to": "2026-12-11",
+   "from": "2023-01-25",
+   "to": "2026-12-24",
    "test_years": 3.9,
-   "rule_pct": 35.8,
-   "rule_per_year": 8.2,
-   "hold_a_pct": 55.9,
-   "hold_b_pct": -16.2,
-   "both_pct": 19.9,
+   "rule_pct": -5.9,
+   "rule_per_year": -1.5,
+   "hold_a_pct": 61.0,
+   "hold_b_pct": -11.0,
+   "both_pct": 25.0,
    "switches": 14,
    "switches_per_year": 3.6,
-   "monkey_median_pct": 10.6,
-   "beats_monkeys": 66,
-   "trust": "meh",
-   "years_beat_both": 3,
+   "monkey_median_pct": 16.9,
+   "beats_monkeys": 34,
+   "trust": "no edge",
+   "years_beat_both": 1,
    "years_total": 4,
    "by_year": [
     {
      "year": "2023",
-     "rule": 24.2,
-     "both": -3.6,
+     "rule": 27.2,
+     "both": -3.1,
      "beat": true
     },
     {
      "year": "2024",
-     "rule": 12.6,
+     "rule": 4.0,
      "both": 5.5,
-     "beat": true
+     "beat": false
     },
     {
      "year": "2025",
-     "rule": 52.2,
+     "rule": 7.6,
      "both": 28.2,
-     "beat": true
+     "beat": false
     },
     {
      "year": "2026",
-     "rule": -42.2,
-     "both": -9.8,
+     "rule": -40.1,
+     "both": -5.7,
      "beat": false
     }
    ],
    "bands_used": [
-    2.0,
+    1.5,
+    1.75,
     2.5
    ],
    "band_now": 2.5,
@@ -964,33 +963,33 @@
     "Clean energy"
    ],
    "kind": "opposites",
-   "from": "2023-01-11",
-   "to": "2026-12-11",
+   "from": "2023-01-25",
+   "to": "2026-12-24",
    "test_years": 3.9,
-   "rule_pct": -4.7,
-   "rule_per_year": -1.2,
-   "hold_a_pct": 50.7,
-   "hold_b_pct": -27.6,
-   "both_pct": 11.5,
-   "switches": 8,
-   "switches_per_year": 2.1,
-   "monkey_median_pct": 4.3,
-   "beats_monkeys": 40,
-   "trust": "no edge",
+   "rule_pct": 12.5,
+   "rule_per_year": 3.1,
+   "hold_a_pct": 56.3,
+   "hold_b_pct": -23.4,
+   "both_pct": 16.5,
+   "switches": 18,
+   "switches_per_year": 4.6,
+   "monkey_median_pct": 7.2,
+   "beats_monkeys": 57,
+   "trust": "meh",
    "years_beat_both": 2,
    "years_total": 4,
    "by_year": [
     {
      "year": "2023",
-     "rule": -9.5,
-     "both": -13.0,
-     "beat": true
+     "rule": -13.7,
+     "both": -13.6,
+     "beat": false
     },
     {
      "year": "2024",
-     "rule": -16.5,
+     "rule": -8.0,
      "both": -10.2,
-     "beat": false
+     "beat": true
     },
     {
      "year": "2025",
@@ -1000,16 +999,19 @@
     },
     {
      "year": "2026",
-     "rule": -9.0,
-     "both": 7.9,
+     "rule": -0.0,
+     "both": 13.8,
      "beat": false
     }
    ],
    "bands_used": [
-    1.75,
+    1.0,
+    1.25,
+    1.5,
+    2.0,
     2.5
    ],
-   "band_now": 2.5,
+   "band_now": 2.0,
    "badge": "red"
   },
   {
@@ -1019,44 +1021,44 @@
     "Exxon"
    ],
    "kind": "opposites",
-   "from": "2023-01-11",
-   "to": "2026-12-11",
+   "from": "2023-01-25",
+   "to": "2026-12-24",
    "test_years": 3.9,
-   "rule_pct": 28.6,
-   "rule_per_year": 6.7,
-   "hold_a_pct": 132.9,
-   "hold_b_pct": 55.9,
-   "both_pct": 94.4,
-   "switches": 29,
-   "switches_per_year": 7.4,
-   "monkey_median_pct": 74.0,
-   "beats_monkeys": 26,
+   "rule_pct": 23.9,
+   "rule_per_year": 5.6,
+   "hold_a_pct": 122.3,
+   "hold_b_pct": 61.0,
+   "both_pct": 91.6,
+   "switches": 32,
+   "switches_per_year": 8.2,
+   "monkey_median_pct": 77.4,
+   "beats_monkeys": 21,
    "trust": "no edge",
    "years_beat_both": 1,
    "years_total": 4,
    "by_year": [
     {
      "year": "2023",
-     "rule": -22.8,
-     "both": -0.6,
+     "rule": -24.9,
+     "both": -3.0,
      "beat": false
     },
     {
      "year": "2024",
-     "rule": 0.4,
+     "rule": -2.0,
      "both": 29.9,
      "beat": false
     },
     {
      "year": "2025",
-     "rule": 4.1,
+     "rule": 10.0,
      "both": 17.6,
      "beat": false
     },
     {
      "year": "2026",
-     "rule": 53.1,
-     "both": 26.5,
+     "rule": 47.1,
+     "both": 28.7,
      "beat": true
     }
    ],
@@ -1075,26 +1077,26 @@
     "Ford"
    ],
    "kind": "opposites",
-   "from": "2023-01-11",
-   "to": "2026-12-11",
+   "from": "2023-01-25",
+   "to": "2026-12-24",
    "test_years": 3.9,
-   "rule_pct": 83.3,
-   "rule_per_year": 16.8,
-   "hold_a_pct": 183.4,
-   "hold_b_pct": 17.4,
-   "both_pct": 100.4,
-   "switches": 12,
-   "switches_per_year": 3.1,
-   "monkey_median_pct": 71.4,
-   "beats_monkeys": 56,
-   "trust": "meh",
-   "years_beat_both": 2,
+   "rule_pct": 43.9,
+   "rule_per_year": 9.8,
+   "hold_a_pct": 172.5,
+   "hold_b_pct": 32.6,
+   "both_pct": 102.5,
+   "switches": 18,
+   "switches_per_year": 4.6,
+   "monkey_median_pct": 80.4,
+   "beats_monkeys": 34,
+   "trust": "no edge",
+   "years_beat_both": 1,
    "years_total": 4,
    "by_year": [
     {
      "year": "2023",
-     "rule": 46.3,
-     "both": 51.8,
+     "rule": 24.8,
+     "both": 38.7,
      "beat": false
     },
     {
@@ -1105,14 +1107,14 @@
     },
     {
      "year": "2025",
-     "rule": 36.5,
+     "rule": 19.0,
      "both": 32.3,
-     "beat": true
+     "beat": false
     },
     {
      "year": "2026",
-     "rule": 21.4,
-     "both": -14.3,
+     "rule": 22.8,
+     "both": -5.0,
      "beat": true
     }
    ],
@@ -1130,26 +1132,26 @@
     "Gold"
    ],
    "kind": "opposites",
-   "from": "2023-01-11",
-   "to": "2026-12-11",
+   "from": "2023-01-25",
+   "to": "2026-12-24",
    "test_years": 3.9,
-   "rule_pct": 70.3,
-   "rule_per_year": 14.6,
-   "hold_a_pct": 87.0,
-   "hold_b_pct": 95.2,
-   "both_pct": 91.1,
-   "switches": 9,
-   "switches_per_year": 2.3,
-   "monkey_median_pct": 87.9,
-   "beats_monkeys": 32,
+   "rule_pct": 69.3,
+   "rule_per_year": 14.4,
+   "hold_a_pct": 94.5,
+   "hold_b_pct": 83.6,
+   "both_pct": 89.0,
+   "switches": 8,
+   "switches_per_year": 2.1,
+   "monkey_median_pct": 84.6,
+   "beats_monkeys": 34,
    "trust": "no edge",
    "years_beat_both": 2,
    "years_total": 4,
    "by_year": [
     {
      "year": "2023",
-     "rule": 34.2,
-     "both": 15.7,
+     "rule": 26.7,
+     "both": 13.0,
      "beat": true
     },
     {
@@ -1166,8 +1168,8 @@
     },
     {
      "year": "2026",
-     "rule": -18.5,
-     "both": -5.2,
+     "rule": -14.2,
+     "both": -3.5,
      "beat": false
     }
    ],
@@ -1184,27 +1186,27 @@
     "Bonds"
    ],
    "kind": "opposites",
-   "from": "2023-01-11",
-   "to": "2026-12-11",
+   "from": "2023-01-25",
+   "to": "2026-12-24",
    "test_years": 3.9,
-   "rule_pct": 101.9,
-   "rule_per_year": 19.7,
-   "hold_a_pct": 87.0,
-   "hold_b_pct": -9.1,
-   "both_pct": 38.9,
-   "switches": 15,
-   "switches_per_year": 3.8,
-   "monkey_median_pct": 26.3,
+   "rule_pct": 138.3,
+   "rule_per_year": 24.9,
+   "hold_a_pct": 94.5,
+   "hold_b_pct": -12.6,
+   "both_pct": 40.9,
+   "switches": 10,
+   "switches_per_year": 2.6,
+   "monkey_median_pct": 26.4,
    "beats_monkeys": 100,
    "trust": "strong",
-   "years_beat_both": 3,
+   "years_beat_both": 4,
    "years_total": 4,
    "by_year": [
     {
      "year": "2023",
-     "rule": 6.0,
-     "both": 9.4,
-     "beat": false
+     "rule": 18.8,
+     "both": 7.9,
+     "beat": true
     },
     {
      "year": "2024",
@@ -1220,13 +1222,12 @@
     },
     {
      "year": "2026",
-     "rule": 12.7,
-     "both": 1.0,
+     "rule": 18.6,
+     "both": 2.7,
      "beat": true
     }
    ],
    "bands_used": [
-    1.0,
     2.5
    ],
    "band_now": 2.5,
@@ -1240,16 +1241,16 @@
    ],
    "kind": "opposites",
    "from": "2025-02-11",
-   "to": "2026-12-11",
-   "test_years": 1.8,
-   "rule_pct": -54.2,
-   "rule_per_year": -34.7,
-   "hold_a_pct": 27.5,
-   "hold_b_pct": -51.4,
-   "both_pct": -12.0,
+   "to": "2026-12-24",
+   "test_years": 1.9,
+   "rule_pct": -51.0,
+   "rule_per_year": -31.8,
+   "hold_a_pct": 24.3,
+   "hold_b_pct": -48.1,
+   "both_pct": -11.9,
    "switches": 10,
-   "switches_per_year": 5.5,
-   "monkey_median_pct": -24.0,
+   "switches_per_year": 5.4,
+   "monkey_median_pct": -22.0,
    "beats_monkeys": 10,
    "trust": "no edge",
    "years_beat_both": 0,
@@ -1263,8 +1264,8 @@
     },
     {
      "year": "2026",
-     "rule": -47.8,
-     "both": -31.4,
+     "rule": -44.1,
+     "both": -30.7,
      "beat": false
     }
    ],
@@ -1282,44 +1283,44 @@
     "Gold miners"
    ],
    "kind": "twins",
-   "from": "2023-01-11",
-   "to": "2026-12-11",
+   "from": "2023-01-25",
+   "to": "2026-12-24",
    "test_years": 3.9,
-   "rule_pct": 209.1,
-   "rule_per_year": 33.6,
-   "hold_a_pct": 95.2,
-   "hold_b_pct": 158.7,
-   "both_pct": 127.0,
-   "switches": 47,
-   "switches_per_year": 12.0,
-   "monkey_median_pct": 103.1,
-   "beats_monkeys": 97,
+   "rule_pct": 222.6,
+   "rule_per_year": 35.0,
+   "hold_a_pct": 83.6,
+   "hold_b_pct": 144.5,
+   "both_pct": 114.0,
+   "switches": 43,
+   "switches_per_year": 11.0,
+   "monkey_median_pct": 93.7,
+   "beats_monkeys": 99,
    "trust": "strong",
    "years_beat_both": 4,
    "years_total": 4,
    "by_year": [
     {
      "year": "2023",
-     "rule": 5.9,
-     "both": 4.7,
+     "rule": 2.1,
+     "both": 0.1,
      "beat": true
     },
     {
      "year": "2024",
-     "rule": 24.8,
+     "rule": 24.4,
      "both": 19.6,
      "beat": true
     },
     {
      "year": "2025",
-     "rule": 103.5,
+     "rule": 105.1,
      "both": 103.0,
      "beat": true
     },
     {
      "year": "2026",
-     "rule": 10.0,
-     "both": -11.2,
+     "rule": 18.5,
+     "both": -12.5,
      "beat": true
     }
    ],
@@ -1339,26 +1340,26 @@
     "Barrick"
    ],
    "kind": "twins",
-   "from": "2023-01-11",
-   "to": "2026-12-11",
+   "from": "2023-01-25",
+   "to": "2026-12-24",
    "test_years": 3.9,
-   "rule_pct": 41.2,
-   "rule_per_year": 9.3,
-   "hold_a_pct": 95.2,
-   "hold_b_pct": 23.2,
-   "both_pct": 59.2,
-   "switches": 42,
-   "switches_per_year": 10.8,
-   "monkey_median_pct": 45.2,
-   "beats_monkeys": 47,
-   "trust": "no edge",
+   "rule_pct": 38.9,
+   "rule_per_year": 8.8,
+   "hold_a_pct": 83.6,
+   "hold_b_pct": 13.6,
+   "both_pct": 48.6,
+   "switches": 43,
+   "switches_per_year": 11.0,
+   "monkey_median_pct": 34.4,
+   "beats_monkeys": 54,
+   "trust": "meh",
    "years_beat_both": 2,
    "years_total": 4,
    "by_year": [
     {
      "year": "2023",
-     "rule": -8.2,
-     "both": -3.4,
+     "rule": -11.5,
+     "both": -7.0,
      "beat": false
     },
     {
@@ -1369,14 +1370,14 @@
     },
     {
      "year": "2025",
-     "rule": 76.0,
+     "rule": 76.7,
      "both": 44.6,
      "beat": true
     },
     {
      "year": "2026",
-     "rule": 5.3,
-     "both": 2.9,
+     "rule": 7.0,
+     "both": -0.7,
      "beat": true
     }
    ],
@@ -1394,31 +1395,31 @@
     "Silver"
    ],
    "kind": "twins",
-   "from": "2023-01-11",
-   "to": "2026-12-11",
+   "from": "2023-01-25",
+   "to": "2026-12-24",
    "test_years": 3.9,
-   "rule_pct": 61.2,
-   "rule_per_year": 13.0,
-   "hold_a_pct": 95.2,
-   "hold_b_pct": 82.5,
-   "both_pct": 88.8,
-   "switches": 34,
-   "switches_per_year": 8.7,
-   "monkey_median_pct": 75.0,
-   "beats_monkeys": 37,
+   "rule_pct": 57.2,
+   "rule_per_year": 12.3,
+   "hold_a_pct": 83.6,
+   "hold_b_pct": 74.3,
+   "both_pct": 78.9,
+   "switches": 42,
+   "switches_per_year": 10.8,
+   "monkey_median_pct": 64.0,
+   "beats_monkeys": 44,
    "trust": "no edge",
    "years_beat_both": 2,
    "years_total": 4,
    "by_year": [
     {
      "year": "2023",
-     "rule": 6.0,
-     "both": 5.3,
+     "rule": 4.4,
+     "both": 2.3,
      "beat": true
     },
     {
      "year": "2024",
-     "rule": 33.1,
+     "rule": 35.5,
      "both": 24.3,
      "beat": true
     },
@@ -1430,16 +1431,14 @@
     },
     {
      "year": "2026",
-     "rule": -33.3,
-     "both": -27.3,
+     "rule": -35.0,
+     "both": -29.1,
      "beat": false
     }
    ],
    "bands_used": [
     1.0,
-    1.25,
-    1.75,
-    2.5
+    1.25
    ],
    "band_now": 1.0,
    "badge": "red"
@@ -1451,26 +1450,26 @@
     "Canada"
    ],
    "kind": "twins",
-   "from": "2023-01-11",
-   "to": "2026-12-11",
+   "from": "2023-01-25",
+   "to": "2026-12-24",
    "test_years": 3.9,
-   "rule_pct": 67.8,
-   "rule_per_year": 14.2,
-   "hold_a_pct": 32.2,
-   "hold_b_pct": 77.8,
-   "both_pct": 55.0,
-   "switches": 32,
-   "switches_per_year": 8.2,
-   "monkey_median_pct": 44.1,
-   "beats_monkeys": 98,
+   "rule_pct": 70.6,
+   "rule_per_year": 14.7,
+   "hold_a_pct": 25.8,
+   "hold_b_pct": 77.6,
+   "both_pct": 51.7,
+   "switches": 37,
+   "switches_per_year": 9.5,
+   "monkey_median_pct": 38.0,
+   "beats_monkeys": 100,
    "trust": "strong",
    "years_beat_both": 3,
    "years_total": 4,
    "by_year": [
     {
      "year": "2023",
-     "rule": 10.4,
-     "both": 9.0,
+     "rule": 7.3,
+     "both": 4.2,
      "beat": true
     },
     {
@@ -1481,21 +1480,20 @@
     },
     {
      "year": "2025",
-     "rule": 26.1,
+     "rule": 29.2,
      "both": 24.4,
      "beat": true
     },
     {
      "year": "2026",
-     "rule": 12.8,
-     "both": 5.3,
+     "rule": 15.1,
+     "both": 7.4,
      "beat": true
     }
    ],
    "bands_used": [
     1.5,
-    1.75,
-    2.0
+    1.75
    ],
    "band_now": 1.75,
    "badge": "green"
@@ -1507,26 +1505,26 @@
     "Nasdaq 100"
    ],
    "kind": "twins",
-   "from": "2023-01-11",
-   "to": "2026-12-11",
+   "from": "2023-01-25",
+   "to": "2026-12-24",
    "test_years": 3.9,
-   "rule_pct": 125.1,
-   "rule_per_year": 23.1,
-   "hold_a_pct": 125.3,
-   "hold_b_pct": 135.8,
-   "both_pct": 130.5,
-   "switches": 16,
-   "switches_per_year": 4.1,
-   "monkey_median_pct": 123.5,
-   "beats_monkeys": 58,
-   "trust": "meh",
-   "years_beat_both": 1,
+   "rule_pct": 146.6,
+   "rule_per_year": 26.0,
+   "hold_a_pct": 133.7,
+   "hold_b_pct": 142.1,
+   "both_pct": 137.9,
+   "switches": 9,
+   "switches_per_year": 2.3,
+   "monkey_median_pct": 132.5,
+   "beats_monkeys": 92,
+   "trust": "strong",
+   "years_beat_both": 2,
    "years_total": 4,
    "by_year": [
     {
      "year": "2023",
-     "rule": 45.2,
-     "both": 47.0,
+     "rule": 41.2,
+     "both": 41.8,
      "beat": false
     },
     {
@@ -1537,24 +1535,22 @@
     },
     {
      "year": "2025",
-     "rule": 22.5,
+     "rule": 23.5,
      "both": 21.0,
      "beat": true
     },
     {
      "year": "2026",
-     "rule": 0.1,
-     "both": 1.0,
-     "beat": false
+     "rule": 11.6,
+     "both": 8.0,
+     "beat": true
     }
    ],
    "bands_used": [
-    1.75,
-    2.0,
     2.5
    ],
    "band_now": 2.5,
-   "badge": "red"
+   "badge": "amber"
   },
   {
    "id": "SPY-IWM",
@@ -1563,17 +1559,17 @@
     "Small companies"
    ],
    "kind": "twins",
-   "from": "2023-01-11",
-   "to": "2026-12-11",
+   "from": "2023-01-25",
+   "to": "2026-12-24",
    "test_years": 3.9,
-   "rule_pct": 74.7,
-   "rule_per_year": 15.4,
-   "hold_a_pct": 87.0,
-   "hold_b_pct": 50.6,
-   "both_pct": 68.8,
+   "rule_pct": 76.5,
+   "rule_per_year": 15.7,
+   "hold_a_pct": 94.5,
+   "hold_b_pct": 50.1,
+   "both_pct": 72.3,
    "switches": 9,
    "switches_per_year": 2.3,
-   "monkey_median_pct": 65.3,
+   "monkey_median_pct": 66.4,
    "beats_monkeys": 72,
    "trust": "meh",
    "years_beat_both": 3,
@@ -1581,8 +1577,8 @@
    "by_year": [
     {
      "year": "2023",
-     "rule": 17.4,
-     "both": 16.7,
+     "rule": 16.0,
+     "both": 14.6,
      "beat": true
     },
     {
@@ -1599,8 +1595,8 @@
     },
     {
      "year": "2026",
-     "rule": 3.8,
-     "both": 5.3,
+     "rule": 6.1,
+     "both": 9.2,
      "beat": false
     }
    ],
@@ -1617,27 +1613,27 @@
     "Nasdaq"
    ],
    "kind": "opposites",
-   "from": "2023-01-11",
-   "to": "2026-12-11",
+   "from": "2023-01-25",
+   "to": "2026-12-24",
    "test_years": 3.9,
-   "rule_pct": 98.1,
-   "rule_per_year": 19.2,
-   "hold_a_pct": 53.9,
-   "hold_b_pct": 135.8,
-   "both_pct": 94.8,
-   "switches": 14,
-   "switches_per_year": 3.6,
-   "monkey_median_pct": 84.5,
-   "beats_monkeys": 71,
+   "rule_pct": 94.7,
+   "rule_per_year": 18.6,
+   "hold_a_pct": 59.8,
+   "hold_b_pct": 142.1,
+   "both_pct": 100.9,
+   "switches": 15,
+   "switches_per_year": 3.8,
+   "monkey_median_pct": 90.0,
+   "beats_monkeys": 57,
    "trust": "meh",
-   "years_beat_both": 3,
+   "years_beat_both": 2,
    "years_total": 4,
    "by_year": [
     {
      "year": "2023",
-     "rule": 31.4,
-     "both": 30.9,
-     "beat": true
+     "rule": 26.8,
+     "both": 28.6,
+     "beat": false
     },
     {
      "year": "2024",
@@ -1653,16 +1649,17 @@
     },
     {
      "year": "2026",
-     "rule": -0.3,
-     "both": 3.7,
+     "rule": 1.6,
+     "both": 8.7,
      "beat": false
     }
    ],
    "bands_used": [
+    2.0,
     2.5
    ],
    "band_now": 2.5,
-   "badge": "amber"
+   "badge": "red"
   },
   {
    "id": "TSLA-GM",
@@ -1671,26 +1668,26 @@
     "GM"
    ],
    "kind": "opposites",
-   "from": "2023-01-11",
-   "to": "2026-12-11",
+   "from": "2023-01-25",
+   "to": "2026-12-24",
    "test_years": 3.9,
-   "rule_pct": 237.4,
-   "rule_per_year": 36.6,
-   "hold_a_pct": 183.4,
-   "hold_b_pct": 131.6,
-   "both_pct": 157.5,
+   "rule_pct": 282.8,
+   "rule_per_year": 41.1,
+   "hold_a_pct": 172.5,
+   "hold_b_pct": 162.7,
+   "both_pct": 167.6,
    "switches": 10,
    "switches_per_year": 2.6,
-   "monkey_median_pct": 144.2,
-   "beats_monkeys": 72,
-   "trust": "meh",
+   "monkey_median_pct": 169.1,
+   "beats_monkeys": 77,
+   "trust": "promising",
    "years_beat_both": 2,
    "years_total": 4,
    "by_year": [
     {
      "year": "2023",
-     "rule": 13.1,
-     "both": 48.8,
+     "rule": 17.8,
+     "both": 36.0,
      "beat": false
     },
     {
@@ -1707,8 +1704,8 @@
     },
     {
      "year": "2026",
-     "rule": 45.2,
-     "both": -7.7,
+     "rule": 58.2,
+     "both": 2.0,
      "beat": true
     }
    ],
